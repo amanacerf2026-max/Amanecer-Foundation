@@ -27,6 +27,8 @@ export function metaFor(t: Content, lang: Lang): Metadata {
   return {
     title: t.meta.title,
     description: t.meta.description,
+    // Until the real domain is set, this is a demo: keep it out of search results.
+    ...(!url && { robots: { index: false, follow: false } }),
     openGraph: { title: t.meta.title, description: t.meta.description, type: 'website', locale: lang },
     ...(url && {
       metadataBase: new URL(url),
