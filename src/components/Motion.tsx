@@ -1,10 +1,59 @@
 'use client';
 
+import { useEffect } from 'react';
 import { ScrollTrigger, gsap, useGSAP } from '@/lib/gsap';
 import { has } from '@/lib/preflight';
 
+/**
+ * Links inside the page. A near section is scrolled to. A far one would race through both 3D scenes,
+ * so the page fades out and comes back at the right place.
+ */
+function useJumps() {
+  useEffect(() => {
+    const page = document.getElementById('page')!;
+    let timer = 0;
+    const press = (e: MouseEvent) => {
+      const a = (e.target as Element).closest?.<HTMLAnchorElement>('a[href^="#"]');
+      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !has('motion')) return;
+      const to = document.getElementById(a.hash.slice(1));
+      if (!to || Math.abs(to.getBoundingClientRect().top) < innerHeight * 1.5) return;
+      e.preventDefault();
+      page.classList.add('away');
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        if (location.hash !== a.hash) history.pushState(history.state, '', a.hash);
+        to.scrollIntoView({ behavior: 'instant', block: 'start' });
+        ScrollTrigger.update();
+        // The keyboard goes on from the new place.
+        if (!to.hasAttribute('tabindex')) to.tabIndex = -1;
+        to.style.outline = 'none';
+        to.focus({ preventScroll: true });
+        page.classList.remove('away');
+      }, 170);
+    };
+    document.addEventListener('click', press);
+
+    // Opened at a section, for example after changing the language: go there at once, without the long scroll.
+    const settle = () => {
+      const first = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+      if (first && performance.getEntriesByType('navigation').every((n) => (n as PerformanceNavigationTiming).type === 'navigate')) {
+        first.scrollIntoView({ behavior: 'instant', block: 'start' });
+      }
+      requestAnimationFrame(() => document.documentElement.classList.add('settled'));
+    };
+    if (document.readyState === 'complete') settle();
+    else window.addEventListener('load', settle, { once: true });
+    return () => {
+      window.removeEventListener('load', settle);
+      document.removeEventListener('click', press);
+      clearTimeout(timer);
+    };
+  }, []);
+}
+
 /** The small scroll movements of the page. Everything here is readable without them. */
 export function Motion() {
+  useJumps();
   useGSAP(() => {
     if (!has('motion')) return;
 
