@@ -1,1 +1,28 @@
-# amanecer-foundation
+# Amanecer Foundation website
+
+Next.js, React, Tailwind CSS, three.js (React Three Fiber) and GSAP. English at `/`, Bengali at `/bn/`, Hindi at `/hi/`.
+The look and the rules behind it are in [DESIGN.md](DESIGN.md).
+
+## Run it
+
+```
+npm install
+npm run dev
+```
+
+Then open http://localhost:3210.
+
+`npm run build` writes the finished website to `out/`. It is plain files, so any web host can serve it.
+
+## Change it
+
+| What | Where |
+| --- | --- |
+| Phone, email, address, CIN, 80G, social links, domain | `src/content/details.ts` (anything left empty stays hidden) |
+| Words | `src/content/en.ts`, `bn.ts`, `hi.ts` |
+| Schools | `src/content/schools.ts` |
+| Colours, letters, spacing | `src/app/globals.css` |
+| 3D: pond, lotus, school | `src/scenes/dawn.ts`, `lotus.ts`, `village.ts` |
+| 3D: classroom | `src/scenes/room.ts` |
+
+`public/images/dawn-wide.webp`, `dawn-tall.webp` and `room.webp` are pictures of the 3D scenes. They show first, and stay on devices without 3D. Take them again when a scene changes.
