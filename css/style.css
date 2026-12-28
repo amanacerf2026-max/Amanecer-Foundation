@@ -26,7 +26,7 @@ a{color:inherit;text-underline-offset:.2em}
 
 header{position:sticky;top:0;z-index:5;background:var(--paper);display:flex;align-items:center;justify-content:space-between;padding:8px max(var(--gutter),calc((100% - 1240px)/2))}
 .logo img{width:auto;height:66px}
-header nav{display:flex;align-items:center;gap:30px}
+header nav{display:flex;align-items:center;gap:clamp(16px,2.2vw,30px)}
 header nav a:not(.button){text-decoration:none;padding:10px 0}
 header nav a:not(.button):hover{text-decoration:underline}
 #menu-button{display:none;font:600 16px/1 "Hind Siliguri",system-ui,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:4px;background:var(--green);color:#fff;cursor:pointer}
@@ -40,6 +40,22 @@ header nav a:not(.button):hover{text-decoration:underline}
 
 .about,.programme,.contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,6vw,96px)}
 .about h3{margin:44px 0 10px}
+.about p+p{margin-top:16px}
+
+.schools{background:var(--pale)}
+.schools h2{max-width:18em;margin-bottom:clamp(28px,3.5vw,48px)}
+.state{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:14px clamp(24px,4vw,64px)}
+.state+.state{margin-top:clamp(36px,4vw,56px)}
+.state h3{color:var(--green)}
+.state h3 span{display:block;margin-top:6px;font:400 1rem/1.4 "Hind Siliguri",system-ui,sans-serif;color:var(--ink)}
+.state ul{list-style:none;columns:3 210px;column-gap:32px}
+.state li{break-inside:avoid;padding-bottom:16px;font-weight:600;line-height:1.35}
+.state li span{display:block;font-weight:400}
+
+.directors{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,6vw,96px);background:var(--pale)}
+.directors ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,40px)}
+.directors img{width:100%;border-radius:4px}
+.directors h3{margin:18px 0 4px;font-size:clamp(1.2rem,1.9vw,1.5rem)}
 .programme{background:var(--green);color:#fff}
 .programme p+p{margin-top:20px}
 
@@ -93,6 +109,7 @@ footer nav a{padding:8px 0}
 footer p+p{margin-top:12px}
 [hidden]{display:none!important}
 
+@media(min-width:861px) and (max-width:1100px){.hero .actions{flex-direction:column;align-items:flex-start;gap:4px}}
 @media(max-width:860px){
   html{scroll-padding-top:76px}
   .logo img{height:52px}
@@ -104,7 +121,7 @@ footer p+p{margin-top:12px}
   .hero .words{width:auto;padding:34px var(--gutter) 0}
   .hero picture img{position:static;height:auto;max-height:none}
   .hero picture{display:block;margin-top:12px}
-  .about,.programme,.contact,.money,footer{grid-template-columns:minmax(0,1fr)}
+  .about,.programme,.contact,.money,.state,.directors,footer{grid-template-columns:minmax(0,1fr)}
   .giving{grid-template-columns:minmax(0,1fr)}
   .giving .inner{padding-inline:var(--gutter)!important}
   .how ol{grid-template-columns:1fr 1fr;row-gap:20px}

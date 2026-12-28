@@ -6,7 +6,7 @@ const DETAILS = {
   email: '',            // info@example.org
   phone: '',            // +91 98300 00000
   whatsapp: '',         // +91 98300 00000
-  address: '',          // full registered or office address
+  address: 'P-546, Top Floor, Block N, Tollygunge Circular Road, New Alipore, Kolkata, West Bengal 700053',
   hours: '',            // Monday to Friday, 10 am to 5 pm
 
   cin: '',              // Corporate Identification Number from the MCA certificate
@@ -55,7 +55,7 @@ const DETAILS = {
     const link = webLink(d[name.toLowerCase()]);
     addRow(contact, name, link && 'Amanecer Foundation', link);
   }
-  document.getElementById('contact-pending').hidden = !contact.hidden;
+  document.getElementById('contact-pending').hidden = Boolean(d.email || d.phone || d.whatsapp);
 
   const reg = document.getElementById('registration-list');
   addRow(reg, 'CIN', d.cin);
