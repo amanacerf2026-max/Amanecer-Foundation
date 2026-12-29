@@ -4,7 +4,7 @@ export const en: Content = {
   meta: {
     title: 'Amanecer Foundation',
     description:
-      'Amanecer Foundation is a Section 8 company working with 25 schools in West Bengal, Odisha and Tripura through Vidyanjali.',
+      'Amanecer Foundation is a Section 8 company working with 32 schools in West Bengal, Odisha and Tripura through Vidyanjali.',
   },
   skip: 'Skip to content',
   home: 'Amanecer Foundation, top of the page',
@@ -16,20 +16,21 @@ export const en: Content = {
     how: 'How it works',
     schools: 'Schools',
     directors: 'Directors',
+    gallery: 'Gallery',
     contact: 'Contact',
   },
   dawn: {
     title: 'Charitable work for schools, through Vidyanjali',
-    lead: 'Amanecer Foundation is a Section 8 company working with 25 schools in West Bengal, Odisha and Tripura.',
+    lead: 'Amanecer Foundation is a Section 8 company working with 32 schools in West Bengal, Odisha and Tripura.',
     primary: 'See how you can help',
-    secondary: 'See the 25 schools',
+    secondary: 'See the 32 schools',
     name: {
       title: 'Amanecer is the Spanish word for dawn',
       text: 'It says what we hope to bring: a new morning for the children in these schools.',
     },
     schools: {
-      title: '25 schools in three states',
-      text: '15 in West Bengal, 5 in Odisha and 5 in Tripura.',
+      title: '32 schools in three states',
+      text: '22 in West Bengal, 5 in Odisha and 5 in Tripura.',
     },
     alt: 'The sun rising behind an open orange lotus on a pond, with a school on the far bank',
   },
@@ -94,13 +95,16 @@ export const en: Content = {
   },
   schools: {
     title: 'The schools we are working with',
-    lead: '25 schools in West Bengal, Odisha and Tripura.',
+    lead: '32 schools in West Bengal, Odisha and Tripura.',
+    now: { title: 'Our people are working here', text: '7 schools in Jalpaiguri, West Bengal' },
+    next: { title: 'Projects getting under way', text: 'Work is starting in these 25 schools.' },
     all: 'All',
     filter: 'Choose a state',
     states: { wb: 'West Bengal', od: 'Odisha', tr: 'Tripura' },
     count: { all: '25 schools', wb: '15 schools', od: '5 schools', tr: '5 schools' },
   },
   directors: { title: 'Our directors', role: 'Director', portrait: 'Portrait of' },
+  gallery: { title: 'Gallery' },
   contact: {
     title: 'Work with us',
     who: [

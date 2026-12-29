@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { LANGS, type Content, type Lang } from '@/content/types';
 
-const SECTIONS = ['about', 'help', 'how', 'schools', 'directors', 'contact'] as const;
+const SECTIONS = ['about', 'help', 'how', 'schools', 'directors', 'gallery', 'contact'] as const;
 
 /** The section in the middle of the screen, or '' in the opening scene. */
 function useHere() {
@@ -37,7 +37,7 @@ export function Header({ t, lang }: { t: Pick<Content, 'home' | 'language' | 'me
   useEffect(() => {
     if (!open) return;
     const page = document.getElementById('page')!;
-    const wide = matchMedia('(min-width: 68.75em)');
+    const wide = matchMedia('(min-width: 75em)');
     const from = scrollY;
     const close = () => setOpen(false);
     const moved = () => Math.abs(scrollY - from) > 40 && close();

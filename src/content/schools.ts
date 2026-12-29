@@ -20,7 +20,20 @@ const PLACES: Record<string, Record<Lang, string>> = {
   sepahijala: { en: 'Sepahijala', bn: 'সিপাহীজলা', hi: 'सिपाहीजाला' },
 };
 
+/** The foundation's people are already working in these seven, all in Jalpaiguri. */
+export const WORKING = [
+  'Sonali Girls High School',
+  'Bhabesh Chandra Girls School',
+  'Kadamtala Girls High School',
+  'Deshbandhu Balika Vidyalaya',
+  'Deshbandhu Nagar R.R. Primary School',
+  'Jogomaya Girls High School',
+  'Berubari Tapashili Free High School',
+];
+
 /**
+ * Work is starting in these 25. When it has begun in one, move its name to WORKING
+ * and change the numbers in en.ts, bn.ts and hi.ts.
  * From the foundation's own list. Three schools in Odisha have no district yet, and the
  * list marks the location of two others there as "probable", so those are left out.
  */

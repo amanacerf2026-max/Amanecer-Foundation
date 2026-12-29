@@ -48,7 +48,7 @@ All of them come from the logo. Light look only.
 - When the device asks for less motion, or cannot draw 3D, or saves data, the page shows still pictures and every word stays readable.
 
 ## 7. Phone first
-- Design at 390px, then widen. Up to 1100px the menu is a hamburger that opens a small panel, never a full screen; above that it is a bar. It marks the section being read.
+- Design at 390px, then widen. Up to 1200px the menu is a hamburger that opens a small panel, never a full screen; above that it is a bar. It marks the section being read.
 - The first text never waits for pictures, 3D or scripts. 3D is loaded only when it is about to be seen, and stops when it is not.
 
 ## 8. Every page also needs
@@ -56,7 +56,7 @@ All of them come from the logo. Light look only.
 - A page-not-found page that says what to do next.
 
 ## 9. Try it before you show it
-- Widths 360, 390, 820, 1100, 1440 and 1920px. Nothing slides sideways and nothing overlaps.
+- Widths 360, 390, 820, 1200, 1440 and 1920px. Nothing slides sideways and nothing overlaps.
 - All three languages, letters made 30% bigger, less motion, and no 3D.
 
 ## 10. How to work

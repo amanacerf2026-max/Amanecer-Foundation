@@ -1,6 +1,7 @@
 
 import { ArrowUpRight } from 'lucide-react';
 import { DETAILS as d } from '@/content/details';
+import { PHOTOS } from '@/content/gallery';
 import type { Content, Lang } from '@/content/types';
 import { Dawn } from './Dawn';
 import { Header } from './Header';
@@ -138,6 +139,23 @@ export function Site({ t, lang }: { t: Content; lang: Lang }) {
                     <figcaption className="mt-4">
                       <span lang="en" className="t-sub block leading-tight font-[650]">{p.name}</span>
                       <span className="mt-1 block text-soft">{t.directors.role}</span>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section id="gallery" className="band">
+            <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+              <h2 className="t-head" data-rise>{t.gallery.title}</h2>
+              <div className="photos">
+                {PHOTOS.map((p) => (
+                  <figure key={p.src} data-rise>
+                    <img src={p.src} width={p.width} height={p.height} loading="lazy" alt={p.alt[lang]} />
+                    <figcaption className="mt-4">
+                      <span className="t-sub block leading-tight font-[650]">{p.title[lang]}</span>
+                      <span className="mt-1 block text-soft">{p.text[lang]}</span>
                     </figcaption>
                   </figure>
                 ))}

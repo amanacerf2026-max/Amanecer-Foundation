@@ -14,7 +14,7 @@ export type Content = {
   home: string;
   language: string;
   menu: { open: string; close: string; label: string };
-  nav: { about: string; help: string; how: string; schools: string; directors: string; contact: string };
+  nav: { about: string; help: string; how: string; schools: string; directors: string; gallery: string; contact: string };
   dawn: {
     title: string;
     lead: string;
@@ -34,8 +34,9 @@ export type Content = {
   room: { title: string; lead: string; label: string; alt: string; steps: Pair[] };
   skills: { title: string; lead: string; list: string[] };
   how: { title: string; steps: Pair[]; money: Pair };
-  schools: { title: string; lead: string; all: string; filter: string; states: Record<'wb' | 'od' | 'tr', string>; count: Record<'wb' | 'od' | 'tr' | 'all', string> };
+  schools: { title: string; lead: string; now: Pair; next: Pair; all: string; filter: string; states: Record<'wb' | 'od' | 'tr', string>; count: Record<'wb' | 'od' | 'tr' | 'all', string> };
   directors: { title: string; role: string; portrait: string };
+  gallery: { title: string };
   contact: {
     title: string;
     who: Pair[];

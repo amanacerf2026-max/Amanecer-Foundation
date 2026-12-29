@@ -39,7 +39,7 @@
 @media (min-width: 700px) {
   :root { --gutter: 32px; }
 }
-@media (min-width: 68.75em) {
+@media (min-width: 75em) {
   :root { --gutter: 40px; --bar: 68px; }
 }
 
@@ -48,7 +48,7 @@
   html.motion.settled { scroll-behavior: smooth; } /* "settled": the page has found its first place */
   body { background: #fff; color: var(--color-ink); font: 400 1.0625rem/1.55 var(--font-sans); overflow-x: clip; }
   :lang(bn) body, :lang(hi) body { line-height: 1.7; }
-  h1, h2, h3 { font-weight: 650; line-height: var(--lead); letter-spacing: var(--track); text-wrap: balance; }
+  h1, h2, h3, h4 { font-weight: 650; line-height: var(--lead); letter-spacing: var(--track); text-wrap: balance; }
   p { text-wrap: pretty; }
   a { color: inherit; }
   button { cursor: pointer; }
@@ -126,7 +126,7 @@
   .panel .langs { flex: none; justify-content: space-between; margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--color-line); }
   .panel .langs a { flex: 1; justify-content: center; }
 
-  @media (min-width: 68.75em) {
+  @media (min-width: 75em) {
     .burger, .panel, .shade { display: none; }
     .bar-links { display: flex; align-items: center; gap: clamp(2px, 0.7vw, 12px); margin-left: auto; }
     .bar-links > a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 10px; font-size: 1rem; text-decoration: none; }
@@ -252,6 +252,18 @@
   @media (min-width: 1000px) {
     .state { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
     .state-name { position: sticky; top: calc(var(--bar) + 28px); align-self: start; }
+  }
+
+  .now { padding-inline: clamp(20px, 4vw, 48px); border-radius: var(--radius-panel); background: var(--color-leaf); }
+  .now .state { border-top: 0; }
+  .now .state li + li { border-top-color: rgb(24 101 55 / 0.2); }
+
+  /* ---------- Gallery: the first photo is large, the rest stand two by two ---------- */
+  .photos { display: grid; gap: clamp(28px, 4vw, 48px) clamp(14px, 3vw, 40px); }
+  .photos img { display: block; width: 100%; height: auto; border-radius: var(--radius-card); }
+  @media (min-width: 700px) {
+    .photos { grid-template-columns: 1fr 1fr; }
+    .photos > :first-child { grid-column: 1 / -1; }
   }
 
   /* ---------- Directors ---------- */
