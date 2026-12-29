@@ -5,9 +5,9 @@
 export const DETAILS = {
   siteUrl: '', // https://... once the domain is bought
 
-  email: '', // info@example.org
-  phone: '', // +91 98300 00000
-  whatsapp: '', // +91 98300 00000
+  email: 'amanacerf2026@gmail.com', // spelled this way in the Gmail account itself
+  phone: '+91 96419 80231',
+  whatsapp: '+91 96419 80231',
   address: 'P-546, Top Floor, Block N, Tollygunge Circular Road, New Alipore, Kolkata, West Bengal 700053',
 
   cin: '', // Corporate Identification Number from the MCA certificate
