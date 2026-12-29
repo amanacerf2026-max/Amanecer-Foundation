@@ -25,4 +25,4 @@ Then open http://localhost:3210.
 | 3D: pond, lotus, school | `src/scenes/dawn.ts`, `lotus.ts`, `village.ts` |
 | 3D: classroom | `src/scenes/room.ts` |
 
-`public/images/dawn-wide.webp`, `dawn-tall.webp` and `room.webp` are pictures of the 3D scenes. They show first, and stay on devices without 3D. Take them again when a scene changes.
+`public/images/dawn-wide.webp`, `dawn-tall.webp` and `room.webp` are pictures of the 3D scenes. They show first, and stay on devices without 3D. Take them again when a scene changes. `share.jpg` (1200 x 630) is the picture WhatsApp and Facebook show with the link.

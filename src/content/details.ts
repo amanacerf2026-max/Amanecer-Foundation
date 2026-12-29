@@ -4,6 +4,7 @@
  */
 export const DETAILS = {
   siteUrl: '', // https://... once the domain is bought
+  demoUrl: 'https://amanecer-foundation.vercel.app', // used for the link picture until siteUrl is set
 
   email: 'amanacerf2026@gmail.com', // spelled this way in the Gmail account itself
   phone: '+91 96419 80231',

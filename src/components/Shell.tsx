@@ -24,16 +24,26 @@ export const viewport: Viewport = { themeColor: '#fdb91c', width: 'device-width'
 
 export function metaFor(t: Content, lang: Lang): Metadata {
   const url = DETAILS.siteUrl;
+  const href = LANGS.find((l) => l.id === lang)!.href;
   return {
     title: t.meta.title,
     description: t.meta.description,
+    metadataBase: new URL(url || DETAILS.demoUrl),
     // Until the real domain is set, this is a demo: keep it out of search results.
     ...(!url && { robots: { index: false, follow: false } }),
-    openGraph: { title: t.meta.title, description: t.meta.description, type: 'website', locale: lang },
+    // The picture WhatsApp, Facebook and others show with the link.
+    openGraph: {
+      title: t.meta.title,
+      description: t.meta.description,
+      url: href,
+      type: 'website',
+      locale: lang,
+      images: [{ url: '/images/share.jpg', width: 1200, height: 630, type: 'image/jpeg', alt: 'Amanecer Foundation' }],
+    },
+    twitter: { card: 'summary_large_image' },
     ...(url && {
-      metadataBase: new URL(url),
       alternates: {
-        canonical: LANGS.find((l) => l.id === lang)!.href,
+        canonical: href,
         languages: Object.fromEntries(LANGS.map((l) => [l.id, l.href])),
       },
     }),
