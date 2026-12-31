@@ -37,6 +37,7 @@ export type Content = {
   schools: { title: string; lead: string; now: Pair; next: Pair; all: string; filter: string; states: Record<'wb' | 'od' | 'tr', string>; count: Record<'wb' | 'od' | 'tr' | 'all', string> };
   directors: { title: string; role: string; portrait: string };
   gallery: { title: string };
+  questions: { title: string; list: Pair[] };
   contact: {
     title: string;
     who: Pair[];

@@ -20,6 +20,7 @@ Then open http://localhost:3210.
 | --- | --- |
 | Phone, email, address, CIN, 80G, social links, domain | `src/content/details.ts` (anything left empty stays hidden) |
 | Words | `src/content/en.ts`, `bn.ts`, `hi.ts` |
+| Search engines and AI: `sitemap.xml`, `robots.txt`, `llms.txt`, organisation data | `src/app/sitemap.ts`, `robots.ts`, `llms.txt/route.ts`, `src/components/Facts.tsx`; all are written from the site's own words |
 | Schools | `src/content/schools.ts` |
 | Gallery photos | put the photo in `public/images/gallery/`, then add it in `src/content/gallery.ts` |
 | Colours, letters, spacing | `src/app/globals.css` |

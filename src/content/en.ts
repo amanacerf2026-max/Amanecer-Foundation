@@ -2,7 +2,7 @@ import type { Content } from './types';
 
 export const en: Content = {
   meta: {
-    title: 'Amanecer Foundation',
+    title: 'Amanecer Foundation | Help for schools in West Bengal, Odisha and Tripura',
     description:
       'Amanecer Foundation is a Section 8 company working with 32 schools in West Bengal, Odisha and Tripura through Vidyanjali.',
   },
@@ -105,6 +105,18 @@ export const en: Content = {
   },
   directors: { title: 'Our directors', role: 'Director', portrait: 'Portrait of' },
   gallery: { title: 'Gallery' },
+  questions: {
+    title: 'Questions people ask',
+    list: [
+      { title: 'What is Amanecer Foundation?', text: 'Amanecer Foundation is a Section 8 non-profit company, established on 14 December 2026. It does charitable work for schools through Vidyanjali. Its office is in Kolkata, West Bengal.' },
+      { title: 'Which schools does Amanecer Foundation work with?', text: 'It works with 32 schools: 22 in West Bengal, 5 in Odisha and 5 in Tripura. Its people are already working in 7 schools in Jalpaiguri, and work is starting in the other 25.' },
+      { title: 'How can my school get help?', text: 'A government or government-aided school registers on the Vidyanjali portal with its UDISE+ code and posts what it needs. It can then tell us by phone, WhatsApp or email.' },
+      { title: 'How can I volunteer in a school?', text: 'Teachers, professionals, retired people, homemakers and alumni can all give time and skills. Contact us, or register on the Vidyanjali portal and respond to a school’s request.' },
+      { title: 'Can a company or an NGO help?', text: 'Yes. An organisation registered in India can provide equipment, materials or skilled people, for example computers, benches, sports kits or water purifiers.' },
+      { title: 'Can I give money?', text: 'Vidyanjali does not accept cash contributions, and this website does not take payments. Help is given as time, skill or materials.' },
+      { title: 'What is Vidyanjali?', text: 'Vidyanjali is a national portal run by the Ministry of Education, Government of India. Schools post what they need there, and people and organisations offer to provide it. Amanecer Foundation is a separate non-profit company, not a government body.' },
+    ],
+  },
   contact: {
     title: 'Work with us',
     who: [

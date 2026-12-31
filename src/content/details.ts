@@ -9,7 +9,12 @@ export const DETAILS = {
   email: 'amanacerf2026@gmail.com', // spelled this way in the Gmail account itself
   phone: '+91 96419 80231',
   whatsapp: '+91 96419 80231',
-  address: 'P-546, Top Floor, Block N, Tollygunge Circular Road, New Alipore, Kolkata, West Bengal 700053',
+  address: {
+    street: 'P-546, Top Floor, Block N, Tollygunge Circular Road, New Alipore',
+    city: 'Kolkata',
+    state: 'West Bengal',
+    pin: '700053',
+  },
 
   cin: '', // Corporate Identification Number from the MCA certificate
   darpan: '', // NGO Darpan unique ID
@@ -21,3 +26,14 @@ export const DETAILS = {
   linkedin: '',
   youtube: '',
 };
+
+const a = DETAILS.address;
+export const ADDRESS = `${a.street}, ${a.city}, ${a.state} ${a.pin}`;
+
+export const DIRECTORS = [
+  { name: 'Debashish Kangsabanik', photo: '/images/debashish-kangsabanik.webp' },
+  { name: 'Biswajit Pramanik', photo: '/images/biswajit-pramanik.webp' },
+];
+
+/** The address search engines and shared links should use. */
+export const BASE = DETAILS.siteUrl || DETAILS.demoUrl;

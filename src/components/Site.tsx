@@ -1,9 +1,10 @@
 
-import { ArrowUpRight } from 'lucide-react';
-import { DETAILS as d } from '@/content/details';
+import { ArrowUpRight, Plus } from 'lucide-react';
+import { ADDRESS, DETAILS as d, DIRECTORS } from '@/content/details';
 import { PHOTOS } from '@/content/gallery';
 import type { Content, Lang } from '@/content/types';
 import { Dawn } from './Dawn';
+import { Facts } from './Facts';
 import { Header } from './Header';
 import { Motion } from './Motion';
 import { Room } from './Room';
@@ -11,11 +12,6 @@ import { Schools } from './Schools';
 
 const PORTAL = 'https://vidyanjali.education.gov.in/';
 const digits = (s: string) => s.replace(/\D/g, '');
-
-const DIRECTORS = [
-  { name: 'Debashish Kangsabanik', photo: '/images/debashish-kangsabanik.webp' },
-  { name: 'Biswajit Pramanik', photo: '/images/biswajit-pramanik.webp' },
-];
 
 type Row = { label: string; value: string; href?: string; code?: boolean };
 
@@ -49,7 +45,7 @@ export function Site({ t, lang }: { t: Content; lang: Lang }) {
     { label: l.phone, value: d.phone, href: `tel:+${digits(d.phone)}` },
     { label: l.whatsapp, value: d.whatsapp, href: `https://wa.me/${digits(d.whatsapp)}` },
     { label: l.email, value: d.email, href: `mailto:${d.email}` },
-    { label: l.address, value: d.address },
+    { label: l.address, value: ADDRESS },
     ...(['facebook', 'instagram', 'linkedin', 'youtube'] as const).map((k) => ({
       label: { facebook: 'Facebook', instagram: 'Instagram', linkedin: 'LinkedIn', youtube: 'YouTube' }[k],
       value: /^https?:\/\//.test(d[k]) ? 'Amanecer Foundation' : '',
@@ -59,6 +55,7 @@ export function Site({ t, lang }: { t: Content; lang: Lang }) {
 
   return (
     <>
+      <Facts t={t} lang={lang} />
       <a className="btn skip" href="#main">{t.skip}</a>
       <Header t={{ home: t.home, language: t.language, menu: t.menu, nav: t.nav }} lang={lang} />
       <div id="page">
@@ -158,6 +155,20 @@ export function Site({ t, lang }: { t: Content; lang: Lang }) {
                       <span className="mt-1 block text-soft">{p.text[lang]}</span>
                     </figcaption>
                   </figure>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section id="questions" className="band bg-mist">
+            <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+              <h2 className="t-head" data-rise>{t.questions.title}</h2>
+              <div className="asks">
+                {t.questions.list.map((q) => (
+                  <details key={q.title}>
+                    <summary><h3>{q.title}</h3><Plus size={22} aria-hidden /></summary>
+                    <p>{q.text}</p>
+                  </details>
                 ))}
               </div>
             </div>

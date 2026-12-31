@@ -266,6 +266,18 @@
     .photos > :first-child { grid-column: 1 / -1; }
   }
 
+  /* ---------- Questions ---------- */
+  .asks details { border-bottom: 1px solid var(--color-line); }
+  .asks details:first-child { border-top: 1px solid var(--color-line); }
+  .asks summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 64px; padding-block: 14px; cursor: pointer; list-style: none; }
+  .asks summary::-webkit-details-marker { display: none; }
+  .asks summary:hover { color: var(--color-green); }
+  .asks h3 { font-size: 1.1875rem; line-height: 1.4; letter-spacing: 0; }
+  .asks svg { flex: none; color: var(--color-green); }
+  .motion .asks svg { transition: transform 0.25s var(--ease-out); }
+  .asks [open] svg { transform: rotate(45deg); }
+  .asks p { max-width: 38em; padding-bottom: 22px; }
+
   /* ---------- Directors ---------- */
   .faces { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 3vw, 40px); }
   .faces figure > div { overflow: hidden; border-radius: var(--radius-card); background: #fff; }
