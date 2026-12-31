@@ -3,7 +3,7 @@
  * Anything left as '' stays hidden on the website.
  */
 export const DETAILS = {
-  siteUrl: '', // https://... once the domain is bought
+  siteUrl: 'https://www.amanecerfoundation.org', // while this is empty, search engines are told to stay away
   demoUrl: 'https://amanecer-foundation.vercel.app', // used for the link picture until siteUrl is set
 
   email: 'amanacerf2026@gmail.com', // spelled this way in the Gmail account itself
